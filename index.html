@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>USTP - Portal Institucional</title>
+
+  <!-- ICONS -->
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+   <link rel="stylesheet" href="style_1.css">
+</head>
+<body>
+
+  <!-- TOPBAR -->
+
+  <div class="topbar">
+
+    <div class="topbar-left">
+      <span><i class='bx bxs-phone'></i> +239 222 16 14</span>
+      <span><i class='bx bxs-envelope'></i> geral@ustp.st</span>
+      <span><i class='bx bxs-map'></i> Água Grande, São Tomé</span>
+    </div>
+
+    <div class="topbar-right">
+      <i class='bx bxl-facebook'></i>
+      <i class='bx bxl-instagram'></i>
+      <i class='bx bxl-youtube'></i>
+      <i class="fa-solid fa-circle-half-stroke"></i>
+      <i class="fa-solid fa-globe"></i>
+    </div>
+ 
+
+
+  </div>
+
+  <!-- NAVBAR -->
+<!-- ========================================= -->
+<!-- NAVBAR -->
+<!-- ========================================= -->
+
+<nav id="navbar">
+
+    <!-- SETA -->
+
+    <div class="collapse-btn" onclick="toggleNavbar()">
+
+        <i class='bx bx-chevron-left' id="arrowIcon"></i>
+
+    </div>
+
+    <!-- LOGO -->
+
+    <div class="logo">
+        <img src="img2.png">
+    </div>
+
+    <!-- MENU -->
+
+    <ul class="menu">
+
+        <li><a href="#">Início</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="pagina_noticia.html">Notícias</a></li>
+        <li><a href="pagina_galeria.html">Galeria</a></li>
+        <li><a onclick="irParaPosicao(2180)">Contactos</a></li>
+ 
+    </ul>
+
+    <!-- BOTÃO -->
+
+    <!-- Substitua o seu botão atual por este ou adicione a classe/id correspondente -->
+<button id="openModalBtn" class="admin-btn">Administrador</button>
+
+<!-- Estrutura do Modal de Login -->
+<div id="loginModal" class="modal-overlay">
+    <div class="modal-content">
+        <button id="closeModalBtn" class="close-btn">&times;</button>
+        <h2>Acesso Admin</h2>
+        
+        <form id="loginForm">
+            <div class="input-group_a">
+                <input type="text" id="adminName" required placeholder=" ">
+                <label for="adminName">Nome</label>
+            </div>
+            
+            <div class="input-group_a">
+                <input type="email" id="adminEmail" required placeholder=" ">
+                <label for="adminEmail">E-mail</label>
+            </div>
+            
+            <div class="input-group_a">
+                <input type="password" id="adminPassword" required placeholder=" ">
+                <label for="adminPassword">Palavra-passe</label>
+            </div>
+            
+            <div class="form-actions">
+                <button type="button" id="cancelBtn" class="btn-cancel">Cancelar</button>
+                <button type="submit" class="btn-confirm">Confirmar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Container para as notificações de erro -->
+<div id="toastContainer" class="toast-container"></div>
+
+
+
+</nav>
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h1>
+        Conhecimento que
+        <span>Transforma</span>
+      </h1>
+
+      <p>
+        Promovendo ensino de qualidade, investigação científica
+        e desenvolvimento sustentável em São Tomé e Príncipe.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="btn-green" onclick="irParaPosicao(740)">Ver Cursos</button>
+        <button class="btn-yellow"><a href="sobre.html" style=" text-decoration: none; color: black;">Sobre a Notícias</a></button>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- STATS -->
+
+  <section class="stats">
+
+    <a href="estudantes.html"><div class="stat-box">
+      <i class='bx bxs-graduation'></i>
+      <h2>4500+</h2>
+      <p>Estudantes</p>
+    </div></a>
+
+    <a href="docentes.html">
+      <div class="stat-box">
+        <i class='bx bxs-user'></i>
+        <h2>300+</h2>
+        <p>Docentes</p>
+      </div>
+    </a>
+
+    <a href="cursos.html">
+      <div class="stat-box">
+        <i class='bx bxs-book'></i>
+        <h2>20+</h2>
+        <p>Cursos</p>
+      </div>
+    </a>
+
+    <a href="faculdades.html">
+      <div class="stat-box">
+        <i class='bx bxs-school'></i>
+        <h2>3</h2>
+        <p>Faculdades</p>
+      </div>
+    </a>
+
+  </section>
+
+  <!-- COURSES -->
+<!-- 
+  <div class="section-title">
+    <h2>Cursos em Destaque</h2>
+  </div>
+
+  <section class="courses">
+
+    <div class="course-card">
+
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200">
+
+      <div class="course-content">
+        <h3>Engenharia Informática</h3>
+
+        <p>
+          Formação especializada em programação,
+          redes, sistemas e desenvolvimento tecnológico.
+        </p>
+
+       
+      </div>
+
+    </div>
+
+    <div class="course-card">
+
+      <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1200">
+
+      <div class="course-content">
+        <h3>Gestão e Administração</h3>
+
+        <p>
+          Preparação de profissionais para liderança,
+          inovação e gestão empresarial.
+        </p>
+
+        
+      </div>
+
+    </div>
+
+    <div class="course-card">
+
+      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200">
+
+      <div class="course-content">
+        <h3>Ciências e Tecnologias</h3>
+
+        <p>
+          Desenvolvimento científico voltado
+          à investigação e inovação tecnológica.
+        </p>
+
+       
+      </div>
+
+    </div>
+
+  </section>
+  -->
+
+  <!-- NEWS -->
+
+<div class="contentor_noticia">
+  <h1 class="noticia_h1">Notícias e Eventos</h1>
+  
+  <div id="container" class="container"></div>
+</div>
+
+<div class="botao_noticia">
+<a href="pagina_noticia.html">
+Ver Todas as notícias
+</a>
+</div>
+
+<!-- 
+  <div class="section-title">
+    <h2>Notícias e Eventos</h2>
+  </div>
+
+  <section class="news">
+
+    <div class="news-card">
+
+      <img src="https://images.unsplash.com/photo-1516321165247-4aa89a48be28?q=80&w=1200">
+
+      <div class="news-content">
+        <h3>Semana da Ciência e Tecnologia</h3>
+
+        <p>
+          Evento reunirá estudantes, investigadores
+          e profissionais da área tecnológica.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="news-card">
+
+      <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=1200">
+
+      <div class="news-content">
+        <h3>Cerimónia de Graduação</h3>
+
+        <p>
+          A universidade realizou a cerimónia de graduação
+          de novos licenciados.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="news-card">
+
+      <img src="https://images.unsplash.com/photo-1516321165247-4aa89a48be28?q=80&w=1200">
+
+      <div class="news-content">
+        <h3>Semana da Ciência e Tecnologia</h3>
+
+        <p>
+          Evento reunirá estudantes, investigadores
+          e profissionais da área tecnológica.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section> -->
+
+  <!-- GALLERY -->
+<div class="contentor_galeria">
+  <h1 class="galeria_h1">Galeria</h1>
+  
+  <div class="galeria" id="galeriaPrincipal"></div>
+</div>
+
+<div class="botao">
+<a href="pagina_galeria.html">
+Ver Todas as Imagens
+</a>
+</div>
+
+<!-- 
+  <div class="section-title">
+    <h2>Galeria</h2>
+  </div>
+
+  <section class="gallery">
+
+    <img src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?q=80&w=1200">
+    <img src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1200">
+    <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1200">
+    <img src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?q=80&w=1200">
+    <img src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1200">
+    <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1200">
+    <img src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?q=80&w=1200">
+    <img src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1200">
+
+  </section>
+
+
+ 
+<div
+style="
+text-align:center;
+margin-top:30px;
+">
+
+  <button
+  id="btnGaleria"
+  onclick="verMaisGaleria()"
+  style="
+  background:#006b2d;
+  color:white;
+  border:none;
+  padding:15px 30px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+ 
+  ">
+
+    Ver Mais
+
+  </button>
+
+</div>
+
+
+ -->
+
+
+  <!-- CONTACT -->
+
+  <div class="section-title">
+    <h2>Contactos</h2>
+  </div>
+
+  <section class="contact">
+
+    <div class="contact-info">
+
+      <h2>Entre em Contacto</h2>
+
+      <p>
+        <i class='bx bxs-phone'></i>
+        +239 222 16 14
+      </p>
+
+      <p>
+        <i class='bx bxs-envelope'></i>
+        geral@ustp.st
+      </p>
+
+      <p>
+        <i class='bx bxs-map'></i>
+        Campus Universitário, Água Grande, São Tomé
+      </p>
+
+    </div>
+
+ 
+
+
+
+    <!-- Procure o seu formulário atual e garanta que tem este ID -->
+<form class="contact-formulario" id="formContacto">    
+  
+  <div class="input-group">    
+    <input type="text" id="clienteNome" placeholder=" " autocomplete="off" required>    
+    <label for="clienteNome">Seu Nome</label>
+  </div>    
+
+  <div class="input-group">    
+    <input type="email" id="clienteEmail" placeholder=" " autocomplete="off" required>    
+    <label for="clienteEmail">Seu Email</label>
+  </div>    
+
+  <div class="input-group textarea-group">    
+    <textarea id="clienteMensagem" rows="6" placeholder=" " required></textarea>    
+    <label for="clienteMensagem">Digite sua mensagem</label>
+  </div>    
+
+  <button type="submit" class="btn-enviar-mensagem">Enviar Mensagem</button>  
+</form>
+
+
+ 
+
+  </section>
+
+
+ 
+
+<!-- ========================================= -->
+<!-- BARRA VERDE USTP -->
+<!-- ========================================= -->
+
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+<section class="cta-bar">
+
+    <div class="cta-left">
+
+        <div class="icon-box">
+
+            <i class='bx bxs-graduation'></i>
+
+        </div>
+
+        <div class="vertical-line"></div>
+
+        <div class="cta-text">
+
+            <h2>
+                Junta-te à nossa comunidade académica
+                <br>
+                e constrói o teu futuro connosco!
+            </h2>
+
+        </div>
+
+    </div>
+
+    <button class="cta-button">
+
+        Candidate-se
+
+        <i class='bx bx-right-arrow-alt'></i>
+
+    </button>
+
+</section>
+
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-container">
+
+      <div class="footer-box">
+      
+        <div class="logo_footer">
+        <img src="img2.png">
+    </div>
+
+        <p>
+          Universidade de São Tomé e Príncipe
+          promovendo ensino, investigação
+          e inovação tecnológica.
+        </p><br>
+
+     <div class="topbar-right">
+      <i class='bx bxl-facebook'></i>
+      <i class='bx bxl-instagram'></i>
+      <i class='bx bxl-youtube'></i>
+    </div>
+
+
+
+
+
+ 
+
+
+
+
+<!-- === ESTRUTURA HTML === -->
+<div class="controls">
+    <!-- Botão de Tema (Inicia com Sol) -->
+    <button class="theme-toggle" id="themeToggle" title="Mudar para modo escuro">
+        <svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+    </button>
+
+    <!-- Botão de Idioma -->
+    <div style="position: relative;">
+        <button class="lang-toggle" id="langToggle" title="Mudar idioma">
+            <svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"></path>
+            </svg>
+        </button>
+        <div class="lang-dropdown" id="langDropdown">
+            <button class="lang-option" data-lang="pt" onclick="changeLanguage('pt')">
+                <img src="https://flagcdn.com/w40/pt.png" alt="Portugal">
+                <span>Português</span>
+            </button>
+            <button class="lang-option" data-lang="en" onclick="changeLanguage('en')">
+                <img src="https://flagcdn.com/w40/us.png" alt="USA">
+                <span>English</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+
+      </div>
+
+      <div class="footer-box">
+        <h3>Links Rápidos</h3>
+
+        <a href="">Início</a><br>
+        <a href="sobre.html">Sobre</a><br>
+        <a href="pagina_curso">Cursos</a><br>
+        <a href="pagina_noticia.html">Notícias</a><br>
+        <a href="pagina_galeria.html">Galeria</a><br>
+        <a onclick="irParaPosicao(2180)">Contactos</a> 
+      </div>
+
+      <div class="footer-box">
+        <h3>Faculdades</h3>
+
+        <p>Faculdade de Ciências</p>
+        <p>Faculdade de Educação</p>
+        <p>Faculdade de Saúde</p>
+      </div>
+
+
+
+
+       <div class="newsletter-card">
+   <h2>Inscrição</h2>
+        <p>Receba notícias e novidades.</p>
+        <form id="subForm">
+           <div class="input-group_c">
+    <input type="text" id="nome" placeholder=" " required>
+    <label for="nome">Seu Nome</label>
+</div>
+<div class="input-group_c">
+    <input type="email" id="email" placeholder=" " required>
+    <label for="email">Seu Email</label>
+</div>
+
+            <button type="submit" class="btn-submit">Inscreva-se</button>
+        </form>
+    </div>
+
+ 
+
+    </div>                      
+
+
+    <!-- FOOTER BOTTOM ATUALIZADO -->
+
+<div class="footer-bottom">
+
+    <!-- LADO ESQUERDO -->
+    <div class="footer-left">
+        © 2026 USTP - Todos os direitos reservados.
+    </div>
+
+    <!-- LADO DIREITO -->
+    <div class="footer-right">
+
+        <a href="politica.html">Política de Privacidade</a>
+
+        <span class="divider">|</span>
+
+        <a href="termos.html">Termos de Uso</a>
+
+        <span class="divider">|</span>
+
+        <a href="cookies.html">Cookies</a>
+
+    </div>
+
+</div>
+     
+
+  </footer>
+
+
+   <!-- ============================================ -->
+    <!-- === BANNER DE COOKIES =================== -->
+    <!-- ============================================ -->
+    <div class="cookie-banner" id="cookieBanner">
+        <p>Utilizamos cookies para guardar as suas preferências de tema e idioma. Ao aceitar, a sua escolha será lembrada nas próximas visitas.</p>
+        <div class="cookie-buttons">
+            <button class="cookie-btn cookie-accept" id="cookieAccept">Aceitar</button>
+            <button class="cookie-btn cookie-decline" id="cookieDecline">Recusar</button>
+        </div>
+    </div>
+
+ <!-- ============================================ -->
+    <!-- === GOOGLE TRANSLATE API ================== -->
+    <!-- ============================================ -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'pt',
+                includedLanguages: 'pt,en',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+ 
+<script src="app_1.js"></script>
+
+
+</body>
+</html>

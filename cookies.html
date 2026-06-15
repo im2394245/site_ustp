@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookies</title>
+    <link rel="stylesheet" href="texto.css">
+</head>
+<body>
+    <div class="container">
+       <a href="index.html" class="back-btn">← Voltar</a>
+        <h1 class="page-title" id="title">Política de Cookies</h1>
+        <div class="page-content" id="content">
+            <p>Utilizamos cookies para melhorar sua experiência em nosso site. Cookies são pequenos arquivos de texto armazenados no seu dispositivo.</p>
+            <p>Os cookies essenciais são necessários para o funcionamento básico do site. Cookies de análise nos ajudam a entender como os visitantes interagem com nosso site.</p>
+            <p>Você pode gerenciar suas preferências de cookies a qualquer momento através das configurações do seu navegador. Ao continuar usando nosso site, você concorda com o uso de cookies.</p>
+        </div>
+    </div>
+    <script>
+        const data = JSON.parse(localStorage.getItem('pageData')) || {};
+        if (data.cookies) {
+            document.getElementById('title').textContent = data.cookies.title;
+            document.getElementById('content').innerHTML = data.cookies.content;
+        }
+    </script>
+</body>
+</html>

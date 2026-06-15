@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termos de Uso</title>
+  <link rel="stylesheet" href="texto.css">
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-btn">← Voltar</a>
+        <h1 class="page-title" id="title">Termos de Uso</h1>
+        <div class="page-content" id="content">
+            <p>Ao utilizar nossos serviços, você concorda com os seguintes termos e condições. Leia atentamente antes de continuar.</p>
+            <p>Você se compromete a usar nossos serviços de forma legal e ética. É proibido qualquer uso que viole leis locais, nacionais ou internacionais.</p>
+            <p>Reservamo-nos o direito de modificar estes termos a qualquer momento. As alterações entrarão em vigor imediatamente após a publicação. É sua responsabilidade verificar periodicamente por atualizações.</p>
+        </div>
+    </div>
+    <script>
+        const data = JSON.parse(localStorage.getItem('pageData')) || {};
+        if (data.termos) {
+            document.getElementById('title').textContent = data.termos.title;
+            document.getElementById('content').innerHTML = data.termos.content;
+        }
+    </script>
+</body>
+</html>

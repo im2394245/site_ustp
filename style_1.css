@@ -1,0 +1,2274 @@
+ /* ============================================ */
+        /* === CORES DO MODO CLARO (PADRÃO) ========== */
+        /* === ALTERE AQUI AS CORES DO MODO CLARO === */
+        /* ============================================ */
+        :root {
+            --azul_escuro: #ffffff;           /* Cor de fundo da página */
+            --amarelo_alaranjado: #000000;        /* Cor do texto principal */
+            --black:rgb(255, 255, 255);
+            --gray: white;
+            --azul_clar: rgb(0, 0, 0);
+            --cinza_clar: rgb(255, 255, 255);
+            --disfarce: rgba(7, 2, 65, 0.274);
+            --azul_preto: #007bff;
+        }
+ 
+        [data-theme="dark"] {
+            --azul_escuro: #010216;          /* Cor de fundo da página */
+            --amarelo_alaranjado: #ffbb00;        /* Cor do texto principal */
+            --black: rgb(0, 0, 0);
+            --gray: gray;
+;
+            --azul_clar: rgb(112, 112, 255);
+            --cinza_clar: gray;
+            --disfarce: rgba(33, 2, 53, 0.589);
+             --azul_preto: rgb(2, 2, 70);
+        }
+
+
+ 
+
+
+*{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+      user-select:none; 
+    }
+
+    body{
+       background: var(--gray);
+       color:#222;
+    }
+
+    /* ================= TOPBAR ================= */
+
+    .topbar{
+      background:#006b2d;
+      color:white;
+      padding:12px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-size:14px;
+    }
+
+    .topbar-left{
+      display:flex;
+      gap:25px;
+    }
+
+    .topbar-left span{
+      display:flex;
+      align-items:center;
+      gap:6px;
+    }
+
+    .topbar-right{
+      display:flex;
+      gap:15px;
+      font-size:18px;
+
+    }
+
+    /* ================= NAVBAR ================= */
+
+    nav{
+      /* background: linear-gradient(rgb(78, 78, 78) , rgb(120, 120, 120)); */
+      background: rgb(255, 0, 0);
+      padding:10px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+      position:sticky;
+      top:0;
+      z-index:999;
+      border-radius: 0 0 10px 10px;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+
+    }
+
+     .logo img{
+      width:300px;
+      background: #ffffff;
+      border-radius: 6px;
+      margin-left: 50px;
+    }
+
+    .logo h2{
+      color:#006b2d;
+      font-size:28px;
+    }
+
+    .menu{
+      display:flex;
+      gap:30px;
+      list-style:none;
+    }
+
+    .menu a{
+      text-decoration:none;
+      color:#01ff6b;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .menu a:hover{
+      color:#949fff;
+    }
+
+    
+
+    /* ================= HERO ================= */
+
+
+
+
+    .hero{
+      height:90vh;
+      background: url('img1.png');
+     box-shadow: inset 800px 0 300px -50px rgba(0, 0, 0, 0.815);
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      align-items:center;
+      padding:0 8%;
+      color:white;
+    }
+   
+
+    .hero-content{
+      max-width:700px;
+    }
+
+    .hero h1{
+      font-size:70px;
+      margin-bottom:20px;
+    }
+
+    .hero h1 span{
+      color:#ffcc00;
+    }
+
+    .hero p{
+      font-size:22px;
+      line-height:1.6;
+      margin-bottom:30px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:20px;
+    }
+
+    .hero-buttons button{
+      padding:15px 30px;
+      border:none;
+      border-radius:6px;
+      cursor:pointer;
+      font-size:16px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .btn-green{
+      background:#006b2d;
+      color:white;
+    }
+
+    .btn-yellow{
+      background:#ffcc00;
+      color:black;
+    }
+
+    .hero-buttons button:hover{
+      transform:translateY(-5px);
+    }
+    
+
+    /* ================= STATISTICS ================= */
+
+    .stats{
+      width:85%;
+      margin:auto;
+      margin-top:-60px;
+      background:rgb(0, 4, 43);
+      border-radius:15px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      padding:40px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.1);
+      gap:20px;
+    }
+
+    .stat-box{
+      text-align:center;
+      color: #ffae00;
+      background: #15124b8a;
+padding: 25px;
+border-radius: 10px;
+transition:0.3s;
+    }
+    .stat-box:hover{
+transform:scale(1.05);
+      
+    }
+
+    .stat-box i{
+      font-size:45px;
+      color:#ffae00;
+      margin-bottom:10px;
+    }
+
+    .stat-box h2{
+      color:#ffae00;
+      font-size:35px;
+    }
+
+    /* ================= SECTION TITLE ================= */
+
+    .section-title{
+      text-align:center;
+      margin:80px 0 50px;
+    }
+
+    .section-title h2{
+      font-size:40px;
+      color:black;
+    }
+
+    /* ================= COURSES ================= */
+
+    .courses{
+      width:85%;
+      margin:auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .course-card{
+      background:var(--azul_escuro);
+      border-radius:15px;
+      overflow:hidden;
+      transition:0.3s;
+      box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    }
+
+    .course-card:hover{
+      transform:translateY(-10px);
+     
+    }
+
+    .course-card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .course-content{
+      padding:25px;
+    }
+
+    .course-content h3{
+      margin-bottom:15px;
+      color:var(--amarelo_alaranjado);
+    }
+
+    .course-content p{
+      line-height:1.6;
+      margin-bottom:20px;
+      color: var(--azul_clar);
+    }
+
+    .course-content a{
+      text-decoration:none;
+      color:#006b2d;
+      font-weight:bold;
+    }
+
+    /* ================= PROFESSORS ================= */
+
+    .professors{
+      width:85%;
+      margin:auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .prof-card{
+      background:var(--azul_escuro);
+      padding:30px;
+      text-align:center;
+      border-radius:15px;
+      box-shadow:0 5px 20px rgba(0, 0, 0, 0.11);
+      transition:0.3s;
+    }
+
+    .prof-card img{
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      object-fit:cover;
+      margin-bottom:20px;
+    }
+
+    .prof-card h3{
+      color: var(--amarelo_alaranjado);
+      margin-bottom:10px;
+    }
+
+    .prof-card p{
+      color: var(--azul_clar);
+    }
+
+    .prof-card:hover{
+      transform:translateY(-10px);
+    }
+
+    /* ================= NEWS ================= */
+/* 
+    .news{
+      width:85%;
+      margin:auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .news-card{
+      background:var(--azul_escuro);
+      border-radius:15px;
+      overflow:hidden;
+      box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    }
+
+    .news-card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .news-content{
+      padding:25px;
+    }
+
+    .news-content h3{
+      color: var(--amarelo_alaranjado);
+      margin-bottom:15px;
+    }
+
+    .news-content p{
+      color: var(--azul_clar);
+    } */
+
+    /* ================= GALLERY ================= */
+/* 
+    .gallery{
+      width:85%;
+      margin:auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .gallery img{
+      width:100%;
+      height:250px;
+      object-fit:cover;
+      border-radius:15px;
+      transition:0.3s;
+    }
+
+    .gallery img:hover{
+      transform:scale(1.03);
+    } */
+
+    /* ================= CONTACT ================= */
+
+    .contact{
+      width:85%;
+      margin:80px auto;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+    }
+
+    .contact-info{
+      background:#006b2d;
+      color:white;
+      padding:40px;
+      border-radius:15px;
+    }
+
+    .contact-info h2{
+      margin-bottom:25px;
+      font-size:35px;
+    }
+
+    .contact-info p{
+      margin-bottom:20px;
+      line-height:1.8;
+    }
+
+    .contact-form{
+      background:white;
+      padding:40px;
+      border-radius:15px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    }
+
+    .contact-form h2{
+      margin-bottom:25px;
+      color:#006b2d;
+    }
+
+    .contact-form input,
+    .contact-form textarea{
+      width:100%;
+      padding:15px;
+      margin-bottom:20px;
+      border:1px solid #ccc;
+      border-radius:8px;
+      outline:none;
+    }
+
+    .contact-form button{
+      background:#006b2d;
+      color:white;
+      border:none;
+      padding:15px 25px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:bold;
+    }
+
+
+
+    /* ================= FOOTER ================= */
+
+    footer{
+      background:#003b18;
+      color:white;
+      padding:60px 8% 20px;
+    }
+
+    .footer-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:40px;
+      margin-bottom:20px;
+    }
+
+    .footer-box h3{
+      margin-bottom:20px;
+      color:#ffae00;
+      margin-top: -5px;
+
+    }
+
+    .footer-box p,
+    .footer-box a{
+      color:#ddd;
+      text-decoration:none;
+      line-height:2;
+    }
+
+    .footer-box a{
+      color:#ddd;
+      text-decoration:none;
+      line-height:1.8;
+    }
+
+    .footer-bottom{
+      text-align:center;
+      border-top:1px solid rgba(255,255,255,0.2);
+      padding-top:20px;
+      margin-top:20px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width:900px){
+
+      .hero h1{
+        font-size:45px;
+      }
+
+      .menu{
+        display:none;
+      }
+
+      .contact{
+        grid-template-columns:1fr;
+      }
+
+      .hero{
+        height:auto;
+        padding:120px 8%;
+      }
+
+    }
+
+
+
+/* ========================================= */
+/* CSS MENU MOBILE */
+/* ========================================= */
+
+.menu-btn{
+
+  font-size:35px;
+  cursor:pointer;
+  display:none;
+
+}
+
+.mobile-menu{
+
+  position:absolute;
+  top:90px;
+  left:0;
+  width:100%;
+  background:white;
+  display:none;
+  flex-direction:column;
+  padding:20px;
+
+}
+
+.mobile-menu a{
+
+  text-decoration:none;
+  color:#222;
+  padding:15px 0;
+  border-bottom:1px solid #ddd;
+
+}
+
+.mobile-menu.active{
+
+  display:flex;
+
+}
+
+@media(max-width:900px){
+
+  .menu-btn{
+
+    display:block;
+
+  }
+
+}
+
+
+
+/* ========================================= */
+/* BARRA VERDE USTP */
+/* ========================================= */
+
+.cta-bar{
+
+    width:86%;
+
+    margin:auto;
+    margin-top:50px;
+    margin-bottom:50px;
+
+    background:#006b2d;
+
+    border-radius:18px;
+
+    padding:25px 40px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:30px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,0.15);
+
+}
+
+/* ========================================= */
+/* LADO ESQUERDO */
+/* ========================================= */
+
+.cta-left{
+
+    display:flex;
+    align-items:center;
+
+    gap:25px;
+
+}
+
+/* ========================================= */
+/* ÍCONE */
+/* ========================================= */
+
+.icon-box{
+
+    color:white;
+
+    font-size:55px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+}
+
+/* ========================================= */
+/* LINHA VERTICAL */
+/* ========================================= */
+
+.vertical-line{
+
+    width:2px;
+
+    height:70px;
+
+    background:rgba(255,255,255,0.25);
+
+}
+
+/* ========================================= */
+/* TEXTO */
+/* ========================================= */
+
+.cta-text h2{
+
+    color:white;
+
+    font-size:20px;
+
+    line-height:1.1;
+
+    font-weight:500; 
+
+}
+
+/* ========================================= */
+/* BOTÃO */
+/* ========================================= */
+
+.cta-button{
+
+    background:#ffcc00;
+
+    color:#1d1d1d;
+
+    border:none;
+
+    padding:22px 40px;
+
+    border-radius:10px;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    display:flex;
+    align-items:center;
+
+    gap:12px;
+
+    transition:0.3s;
+
+}
+
+.cta-button i{
+
+    font-size:24px;
+
+}
+
+.cta-button:hover{
+
+    transform:translateY(-4px);
+
+    background:#ffd633;
+
+}
+
+/* ========================================= */
+/* RESPONSIVO */
+/* ========================================= */
+
+@media(max-width:900px){
+
+    .cta-bar{
+
+        flex-direction:column;
+        align-items:flex-start; 
+
+    }
+
+    .cta-left{
+
+        flex-direction:column;
+        align-items:flex-start;
+
+    }
+
+    .vertical-line{
+
+        width:100%;
+        height:2px;
+
+    }
+
+    .cta-text h2{
+
+        font-size:24px;
+
+    }
+
+    
+}
+
+
+
+
+
+
+/* ========================================= */
+/* NAVBAR */
+/* ========================================= */
+
+nav{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+
+    height:110px;
+
+    background:white;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 5%;
+
+    z-index:9999;
+
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+
+    transition:0.7s ease;
+
+    overflow:hidden;
+
+}
+
+/* ========================================= */
+/* LOGO */
+/* ========================================= */
+
+.logo img{
+
+    width:220px;
+
+    transition:0.5s;
+
+}
+
+/* ========================================= */
+/* MENU */
+/* ========================================= */
+
+.menu{
+
+    display:flex;
+
+    gap:35px;
+
+    list-style:none;
+
+    transition:0.5s;
+
+}
+
+.menu a{
+
+    text-decoration:none;
+
+    color:#111;
+
+    font-weight:bold;
+
+}
+
+/* ========================================= */
+/* BOTÃO */
+/* ========================================= */
+
+/* .btn-login{
+
+    background:#17006b;
+
+    color:white;
+
+    border:none;
+
+    padding:15px 25px;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    transition:0.5s;
+
+} */
+
+/* ========================================= */
+/* SETA */
+/* ========================================= */
+
+.collapse-btn{
+
+    position:absolute;
+
+    left:15px;
+
+    width:45px;
+
+    height:45px;
+
+    background:#021b44;
+
+    border-radius:10px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    cursor:pointer;
+
+    z-index:10000;
+  box-shadow: 0 0 20px 5px rgb(146, 139, 250);
+transition:0.3s;
+}
+
+.collapse-btn i{
+
+    color:#826cfc;
+
+    font-size:32px;
+
+    transition:0.5s;
+
+}
+
+
+.collapse-btn:hover {
+  /* horizontal | vertical | desfoque | expansão | cor */
+  box-shadow: 0 0 20px 9px rgb(146, 139, 250);
+  transform:translateY(-2px);
+      
+}
+
+
+  
+  /* box-shadow: 0 4px 15px rgb(163, 161, 255); */
+
+
+
+/* ========================================= */
+/* NAVBAR FECHADA */
+/* ========================================= */
+
+nav.closed{
+
+    width:70px;
+
+    padding:0;
+
+}
+
+/* ESCONDER CONTEÚDO */
+
+nav.closed .logo,
+nav.closed .menu,
+nav.closed .btn-login{
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transform:translateX(-100px);
+
+}
+
+/* ========================================= */
+/* O TOPO VERDE NÃO MEXE */
+/* ========================================= */
+ 
+/* ========================================= */
+/* NAVBAR BRANCA */
+/* ========================================= */
+
+nav{
+
+    position:fixed;
+
+    top:40px; /* abaixo da barra verde */
+
+    left:0;
+    background: var(--azul_escuro);  
+    
+}
+
+
+
+nav.sticky{
+    position: fixed;
+    top: 0px; /* continua abaixo da barra verde */
+    left: 0;  
+}
+
+
+
+
+
+
+/* ========================================= */
+/* NEWSLETTER MODERNA */
+/* ========================================= */
+
+.newsletter-form{
+
+    margin-top:15px;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+/* ========================================= */
+/* INPUT GROUP */
+/* ========================================= */
+
+.input-group{
+
+    position:relative;
+
+    width:100%;
+
+    margin-bottom:14px;
+
+}
+
+/* ========================================= */
+/* INPUT E TEXTAREA */
+/* ========================================= */
+
+.input-group input,
+.input-group textarea{
+
+    width:100%;
+
+    padding:14px 12px;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+    font-size:15px;
+
+    outline:none;
+
+    background:transparent;
+
+    transition:0.2s ease;
+
+    box-sizing:border-box;
+
+    color:#d8cccc;
+
+}
+
+/* ========================================= */
+/* REMOVE PLACEHOLDER ORIGINAL */
+/* ========================================= */
+
+.input-group input::placeholder,
+.input-group textarea::placeholder{
+
+    color:transparent;
+
+}
+
+/* ========================================= */
+/* LABEL */
+/* ========================================= */
+
+.input-group label{
+
+    position:absolute;
+
+    left:10px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    background:#003b18;
+
+    padding:0 6px;
+
+    color:#999;
+
+    transition:0.2s ease all;
+
+    pointer-events:none;
+
+    z-index:2;
+
+}
+
+/* ========================================= */
+/* TEXTAREA */
+/* ========================================= */
+
+.textarea-group label{
+
+    top:24px;
+
+}
+
+.textarea-group textarea{
+
+    resize:none;
+
+}
+
+/* ========================================= */
+/* EFEITO FLUTUANTE */
+/* ========================================= */
+
+.input-group input:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label,
+.input-group textarea:focus ~ label,
+.input-group textarea:not(:placeholder-shown) ~ label{
+
+    top:0;
+
+    font-size:11px;
+
+    color:#007bff;
+
+}
+
+/* ========================================= */
+/* BORDA AZUL */
+/* ========================================= */
+
+.input-group input:focus,
+.input-group textarea:focus{
+
+    border-color:#007bff;
+
+}
+
+/* ========================================= */
+/* BOTÃO SUBSCREVER */
+/* ========================================= */
+
+.newsletter-btn{
+
+    background:#c99700;
+
+    color:black;
+
+    border:none;
+
+    padding:13px;
+
+    border-radius:8px;
+
+    font-size:15px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+}
+
+/* ========================================= */
+/* HOVER BOTÃO */
+/* ========================================= */
+
+.newsletter-btn:hover{
+
+    background:#e0ad00;
+
+    transform:translateY(-2px);
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ========================================= */
+/* FORMULÁRIO CONTACTO */
+/* ========================================= */
+
+.contact-formulario{
+
+    width:100%;
+
+    margin-top:10px;
+
+}
+
+/* ========================================= */
+/* INPUT GROUP */
+/* ========================================= */
+
+.input-group{
+
+    position:relative;
+
+    width:100%;
+
+    margin-bottom:16px;
+
+}
+
+/* ========================================= */
+/* INPUT E TEXTAREA */
+/* ========================================= */
+
+.contact-formulario .input-group input,
+ .input-group textarea{
+
+    width:100%;
+
+    padding:14px 12px;
+
+    border:1px solid var(--disfarce);
+
+    border-radius:8px;
+
+    font-size:15px;
+
+    outline:none;
+
+    background:transparent;
+
+    transition:0.2s ease;
+
+    box-sizing:border-box;
+
+    color:#01021f;
+
+}
+
+/* ========================================= */
+/* REMOVE PLACEHOLDER ORIGINAL */
+/* ========================================= */
+
+ 
+.input-group input::placeholder,
+.input-group textarea::placeholder{
+
+    color:transparent;
+
+}
+
+/* ========================================= */
+/* LABEL */
+/* ========================================= */
+
+.contact-formulario .input-group label{
+
+    position:absolute;
+
+    left:10px;
+
+    top:24px;
+
+    background: var(--cinza_clar);
+
+    padding:0 6px;
+
+    color:#000000d2;
+
+    transition:0.2s ease all;
+
+    pointer-events:none;
+
+    z-index:2;
+
+}
+
+/* ========================================= */
+/* TEXTAREA */
+/* ========================================= */
+
+.textarea-group label{
+
+    top:24px;
+
+}
+
+.textarea-group textarea{
+
+    resize:none;
+
+}
+
+/* ========================================= */
+/* EFEITO FLUTUANTE */
+/* ========================================= */
+
+.input-group input:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label,
+.input-group textarea:focus ~ label,
+.input-group textarea:not(:placeholder-shown) ~ label{
+
+    top:0;
+
+    font-size:13px;
+
+    color:var(--azul_preto);
+
+}
+
+/* ========================================= */
+/* BORDA AZUL */
+/* ========================================= */
+
+.input-group input:focus,
+.input-group textarea:focus{
+
+    border-color:var(--azul_preto);
+
+}
+
+/* ========================================= */
+/* BOTÃO */
+/* ========================================= */
+
+.btn-enviar-mensagem{
+
+    width:100%;
+
+    background:#006b2d;
+
+    color:white;
+
+    border:none;
+
+    padding:14px;
+
+    border-radius:8px;
+
+    font-size:15px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+}
+
+/* ========================================= */
+/* HOVER */
+/* ========================================= */
+
+.btn-enviar-mensagem:hover{
+
+    background:#00853a;
+
+    transform:translateY(-2px);
+
+}
+
+
+
+
+
+
+
+/* ========================================= */
+/* FOOTER BOTTOM MODERNO */
+/* ========================================= */
+
+.footer-bottom{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding-top:20px;
+
+    margin-top:20px;
+
+    border-top:1px solid rgba(255,255,255,0.2);
+
+    flex-wrap:wrap;
+
+    gap:15px;
+
+}
+
+/* ========================================= */
+/* LADO ESQUERDO */
+/* ========================================= */
+
+.footer-left{
+
+    color:white;
+
+    font-size:14px;
+
+}
+
+/* ========================================= */
+/* LADO DIREITO */
+/* ========================================= */
+
+.footer-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+/* LINKS */
+.footer-right a{
+
+    color:#ddd;
+
+    text-decoration:none;
+
+    font-size:14px;
+
+    transition:0.3s;
+
+}
+
+.footer-right a:hover{
+
+    color:#ffcc00;
+
+}
+
+/* SEPARADOR */
+.divider{
+
+    color:rgba(255,255,255,0.4);
+
+}
+
+/* ========================================= */
+/* RESPONSIVO */
+/* ========================================= */
+
+@media(max-width:700px){
+
+    .footer-bottom{
+
+        flex-direction:column;
+
+        text-align:center;
+
+    }
+
+    .footer-right{
+
+        justify-content:center;
+
+        flex-wrap:wrap;
+
+    }
+
+}
+
+ 
+
+/* ========================================= */
+/* COOKIE BANNER */
+/* ========================================= */
+/* 
+.cookie-banner{
+
+    position:fixed;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:85%;
+    max-width:600px;
+
+    background:#222;
+    color:white;
+
+    padding:18px 20px;
+
+    border-radius:12px;
+
+    display:none;
+
+    justify-content:space-between;
+    align-items:center;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+
+    z-index:99999;
+
+}
+
+.cookie-buttons{
+
+    display:flex;
+    gap:10px;
+
+}
+
+.btn-accept{
+
+    background:#ffcc00;
+    border:none;
+    padding:10px 15px;
+    font-weight:bold;
+    cursor:pointer;
+    border-radius:6px;
+
+}
+
+.btn-reject{
+
+    background:#444;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    cursor:pointer;
+    border-radius:6px;
+
+}
+ 
+
+
+.theme-btn{
+    
+    bottom:20px;
+    right:20px;
+    background:#006b2d00;
+    border:none;
+    cursor:pointer;
+    font-size:18px;
+    top: 70px;
+    margin-left: -10px;
+}
+
+
+ 
+.lang-btn{
+    bottom:80px;
+    right:20px;
+    background:#ffcc0000;
+    color:black;
+    border:none; 
+    font-size: 20px;
+    cursor:pointer;
+    font-weight:bold;
+     margin-left: 5px;
+}
+ 
+ 
+.cook{
+ margin-top: 50px;
+ margin-left: 10px;
+} */
+
+
+/* ========================================= */
+/* NEWSLETTER MODERNA */
+/* ========================================= */
+
+
+  
+        
+      .newsletter-card h2 {
+    color: #ffb703;
+    margin-bottom: 10px;
+    font-size: 18px;
+          margin-top: -10px;
+          margin-left: -165px;
+
+}
+
+.newsletter-card p {
+    font-size: 14px;
+    margin-bottom: 25px;
+    color: #e0e0e0;
+}
+
+/* ==============================================
+   2. CAMPOS DE ENTRADA (INPUTS) E EFEITO FLUTUANTE
+   ============================================== */
+.input-group_c {
+    position: relative;
+    margin-bottom: 20px;
+    color: #007bff;
+}
+
+.input-group_c input {
+    width: 100%;
+    padding: 18px 14px 10px 14px; /* Espaço ajustado para a etiqueta no topo */
+    background: transparent;
+    border: 2px solid #ffffff2c;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+/* Altera a cor da borda ao clicar no campo */
+.input-group_c input:focus {
+    border-color: #007bff;
+}
+
+/* Posição inicial do texto (dentro do campo) */
+.input-group_c label {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a0c0b0;
+    font-size: 16px;
+    pointer-events: none; /* Permite clicar no campo através do texto */
+    transition: all 0.3s ease;
+}
+
+/* Move o texto para o canto superior esquerdo ao focar ou ao digitar */
+.input-group_c input:focus ~ label,
+.input-group_c input:not(:placeholder-shown) ~ label {
+    top: 0;
+    font-size: 12px;
+    color:  #007bff;
+    padding: 0 6px;
+    transform: translateY(-50%);
+   background:#003b18;
+}
+
+/* ==============================================
+   3. BOTÃO DE SUBMISSÃO
+   ============================================== */
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    background-color: #ffb703;
+    border: none;
+    border-radius: 8px;
+    color: black;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #e5a100;
+}
+
+
+
+.logo_footer img{
+      width:250px;
+      margin-top: -18px;
+      margin-left: -30px;
+    }
+
+
+ 
+    .controls {
+        display: flex;
+        align-items: center;
+        gap: 0.1rem;
+    }
+
+    /* === BOTÃO DE TEMA === */
+    .theme-toggle {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+        width: 40px;
+        height: 40px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-color);
+        transition: all 0.3s;
+        margin-top: 40px;
+    }
+
+    .theme-toggle:hover {
+        transform: scale(1.1);
+    }
+
+    /* === BOTÃO DE IDIOMA === */
+    .lang-toggle {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+        width: 40px;
+        height: 40px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-color);
+        transition: all 0.3s;
+        position: relative;
+        margin-top: 40px;
+    }
+
+    .lang-toggle:hover {
+        transform: scale(1.1);
+    }
+
+    /* === DROPDOWN DE IDIOMAS === */
+    .lang-dropdown {
+        position: absolute;
+        bottom: 20px;
+        left: 50px;
+        background-color: var(--azul_escuro);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 0.5rem;
+        display: none;
+        flex-direction: column;
+        gap: 0.5rem;
+        min-width: 140px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        z-index: 1001;
+    }
+
+    .lang-dropdown.active {
+        display: flex;
+    }
+
+     
+     .lang-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            border-radius: 5px;
+            color: var(--amarelo_alaranjado);
+            font-size: 0.9rem;
+            transition: background 0.3s;
+            width: 100%;
+            text-align: left;
+            
+        }
+
+        .lang-option:hover {
+            background-color: var(--azul_escuro);
+            color: var(--amarelo_alaranjado);
+        }
+
+        .lang-option img {
+            width: 24px;
+            height: 16px;
+            border-radius: 2px;
+            object-fit: cover;
+        }
+
+ 
+ 
+
+
+
+
+
+
+
+
+        /* ============================================ */
+        /* === BANNER DE COOKIES ===================== */
+        /* ============================================ */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--azul_escuro);
+            border-top: 2px solid var(--azul_clar);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 9999;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+            transform: translateY(100%);
+            transition: transform 0.5s ease;
+        }
+
+        .cookie-banner.show {
+            transform: translateY(0);
+        }
+
+        .cookie-banner p {
+            color: var(--amarelo_alaranjado);
+            margin-right: 1rem;
+            max-width: 800px;
+        }
+
+        .cookie-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-shrink: 0;
+        }
+
+        .cookie-btn {
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .cookie-btn:hover {
+            opacity: 0.85;
+        }
+
+        .cookie-accept {
+            background-color: var(--azul_escuro);
+            color: var(--amarelo_alaranjado);
+        }
+
+        .cookie-decline {
+            background-color: transparent;
+            color: var(--amarelo_alaranjado);
+            border: 1px solid var(--border-color);
+        }
+
+
+
+        /* ============================================ */
+        /* === RESPONSIVO ============================ */
+        /* ============================================ */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .cookie-banner {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .cookie-banner p {
+                margin-right: 0;
+            }
+        }
+
+/* 
+       Eu fico depois da classe LOGO
+*/
+
+         .menu a{
+      text-decoration:none;
+      color:var(--amarelo_alaranjado);
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+     .menu{
+      display:flex;
+      gap:55px;
+      list-style:none;
+    }
+
+
+ 
+
+    /* Botão Administrador */
+.admin-btn {
+      background:#010127;
+      color:rgb(135, 122, 255);
+      border:none;
+      padding:12px 22px;
+      border-radius:5px;
+      cursor:pointer;
+      font-weight:bold;
+      transition:0.3s;
+       box-shadow: 0 0 20px 1px rgb(144, 142, 241);
+}
+
+.admin-btn:hover {
+  background:#01011f;
+      box-shadow: 0 0 20px 5px rgb(146, 139, 250);
+  transform:translateY(-2px);
+}
+
+/* Fundo do Modal (Overlay) */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Conteúdo do Modal */
+.modal-content {
+    background: #1a162b;
+    padding: 40px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(123, 44, 191, 0.2);
+    transform: scale(0.8);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    color: #fff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Quando o modal estiver ativo */
+.modal-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-overlay.active .modal-content {
+    transform: scale(1);
+}
+
+/* Botão Fechar (X) */
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: #aaa;
+    font-size: 28px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-btn:hover {
+    color: #ff4d4d;
+}
+
+h2 {
+    margin-bottom: 25px;
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* Campos de entrada com efeito flutuante */
+.input-group_a {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.input-group_a input {
+    width: 100%;
+    padding: 12px 10px;
+    background: #251f3d;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    color: #fff;
+    outline: none;
+    font-size: 16px;
+    transition: all 0.3s;
+    box-sizing: border-box;
+}
+
+.input-group_a input:focus {
+    border-color: #7b2cbf;
+    box-shadow: 0 0 10px rgba(123, 44, 191, 0.4);
+}
+
+.input-group_a label {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    transition: all 0.3s;
+    pointer-events: none;
+}
+
+/* Animação do Label ao focar */
+.input-group_a input:focus ~ label,
+.input-group_a input:not(:placeholder-shown) ~ label {
+    top: -8px;
+    left: 8px;
+    font-size: 12px;
+    color: #9d4edd;
+    background: #1a162b;
+    padding: 0 5px;
+}
+
+/* Ações do Formulário */
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.form-actions button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-cancel {
+    background: #3a3552;
+    color: #fff;
+}
+
+.btn-cancel:hover {
+    background: #4e476e;
+}
+
+.btn-confirm {
+    background: #7b2cbf;
+    color: #fff;
+}
+
+.btn-confirm:hover {
+    background: #9d4edd;
+    box-shadow: 0 0 15px rgba(157, 78, 221, 0.4);
+}
+
+/* Sistema de Notificação (Toast) no canto inferior */
+.toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1100;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    background: #02011b;
+    color: rgb(255, 187, 0);
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-family: sans-serif;
+    font-weight: bold;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    /* Corrigido 'forward' para 'forwards' na linha abaixo */
+    animation: slideIn 0.3s ease forwards, fadeOut 0.3s ease 3.7s forwards;
+}
+
+
+@keyframes slideIn {
+    from { transform: translateX(120%); }
+    to { transform: translateX(0); }
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; transform: translateY(20px); }
+}
+
+
+.input-group_c input{
+  color: white;
+}
+
+
+
+
+
+/* perte de notícia */
+
+
+
+.noticia_h1{
+text-align:center;
+margin-bottom:30px;
+font-size:43px;
+color:#000020;
+}
+
+/* GRID */
+
+.container{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+max-width:1150px;
+margin: 70px auto;
+}
+
+.contentor_noticia{
+  margin: 100px; 
+}
+
+/* CARD */
+
+.card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 3px 12px rgba(0,0,0,.15);
+cursor:pointer;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:cover;
+}
+
+.conteudo{
+padding:15px;
+}
+
+/* T�TULO AMARELO */
+
+.titulo{
+font-size:20px;
+font-weight:bold;
+color: var(--amarelo_alaranjado);
+margin-bottom:10px;
+}
+
+/* TEXTO AZUL */
+
+.texto{
+font-size:15px;
+color: var(--azul_clar);
+line-height:1.4;
+}
+
+
+.botao_noticia{
+text-align:center;
+margin-top:-50px;
+}
+
+.botao_noticia a{
+display:inline-block;
+padding:12px 25px;
+background:#01031d;
+color:rgb(255, 196, 0);
+text-decoration:none;
+border-radius:10px;
+font-weight:bold;
+transition:.3s; 
+margin-left: 940px;
+}
+
+.botao_noticia a:hover{
+transform:scale(1.05);
+box-shadow: 0 0 20px 9px purple;
+}
+
+/* VAZIO */
+
+.vazio{
+background:rgb(136, 128, 128);
+padding:60px;
+border-radius:15px;
+text-align:center;
+color:rgb(0, 0, 0);
+font-size:18px;
+font-weight: bolder;
+}
+
+@media(max-width:900px){
+
+.container{
+grid-template-columns:1fr;
+}
+ 
+}
+
+
+ 
+ 
+
+/* usuario ve imagem */
+
+ 
+
+.galeria_h1{
+text-align:center;
+margin-bottom:30px;
+font-size:49px;
+color:#000020;
+}
+
+.galeria{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+max-width:1200px;
+margin: 70px auto; 
+
+}
+
+.contentor_galeria{
+  margin: 100px;
+  margin-bottom: -25px;
+}
+
+.card{
+overflow:hidden;
+border-radius:15px;
+cursor:pointer;
+background: var(--azul_escuro);
+box-shadow:0 3px 12px rgba(0,0,0,.15);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card img{
+width:100%;
+height:230px;
+object-fit:cover;
+display:block;
+}
+
+.vazio{
+background:white;
+padding:60px;
+border-radius:15px;
+text-align:center;
+font-size:20px;
+color:gray;
+max-width:800px;
+margin:auto;
+}
+
+.botao{
+text-align:center;
+margin-top:30px;
+}
+
+.botao a{
+display:inline-block;
+padding:12px 25px;
+background:#01031d;
+color:rgb(255, 196, 0);
+text-decoration:none;
+border-radius:10px;
+font-weight:bold;
+transition:.3s; 
+margin-left: 940px;
+}
+
+.botao a:hover{
+transform:scale(1.05);
+box-shadow: 0 0 20px 9px purple;
+}
+
+@media(max-width:1000px){
+
+.galeria{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:600px){
+
+.galeria{
+grid-template-columns:1fr;
+}
+
+h1{
+font-size:30px;
+}
+
+}
+
+
+
+.stats a{
+  text-decoration: none;
+}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre</title>
+    <link rel="stylesheet" href="texto.css">
+</head>
+<body>
+    <div class="container">
+       <a href="index.html" class="back-btn">← Voltar</a>
+        <h1 class="page-title" id="title">Sobre Nós</h1>
+        <div class="page-content" id="content">
+            <p>Somos uma empresa dedicada a oferecer os melhores serviços aos nossos clientes. Nossa missão é proporcionar experiências excepcionais através de tecnologia inovadora e atendimento de qualidade.</p>
+            <p>Fundada em 2020, nossa empresa cresceu rapidamente graças à confiança dos nossos usuários e ao compromisso com a excelência. Acreditamos que a transparência e o respeito são fundamentais para construir relacionamentos duradouros.</p>
+            <p>Nossa equipe é composta por profissionais altamente qualificados que trabalham diariamente para melhorar nossos produtos e serviços. Valorizamos a criatividade, a colaboração e a busca constante pela inovação.</p>
+        </div>
+    </div>
+    <script>
+        // Carregar dados do localStorage se existirem
+        const data = JSON.parse(localStorage.getItem('pageData')) || {};
+        if (data.sobre) {
+            document.getElementById('title').textContent = data.sobre.title;
+            document.getElementById('content').innerHTML = data.sobre.content;
+        }
+    </script>
+</body>
+</html>

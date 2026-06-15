@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Sobre</title>
+  <link rel="stylesheet" href="texto_1.css">
+</head>
+<body>
+    <div class="success-msg" id="successMsg">✅ Alterações salvas com sucesso!</div>
+    <div class="container">
+        <div class="header-row">
+            <a href="administrador.html" class="back-btn">← Voltar</a>
+            <button class="save-btn" onclick="saveChanges()">✓ Concluir</button>
+        </div>
+        <label class="label">Título da Página</label>
+        <input type="text" class="page-title-input" id="titleInput" value="Sobre Nós">
+        <label class="label">Conteúdo da Página (use HTML para formatação)</label>
+        <textarea class="page-content-textarea" id="contentInput"><p>Somos uma empresa dedicada a oferecer os melhores serviços aos nossos clientes. Nossa missão é proporcionar experiências excepcionais através de tecnologia inovadora e atendimento de qualidade.</p>
+<p>Fundada em 2020, nossa empresa cresceu rapidamente graças à confiança dos nossos usuários e ao compromisso com a excelência. Acreditamos que a transparência e o respeito são fundamentais para construir relacionamentos duradouros.</p>
+<p>Nossa equipe é composta por profissionais altamente qualificados que trabalham diariamente para melhorar nossos produtos e serviços. Valorizamos a criatividade, a colaboração e a busca constante pela inovação.</p></textarea>
+    </div>
+    <script>
+        const pageKey = 'sobre';
+        let originalData = {};
+
+        function loadData() {
+            const data = JSON.parse(localStorage.getItem('pageData')) || {};
+            if (data[pageKey]) {
+                document.getElementById('titleInput').value = data[pageKey].title;
+                document.getElementById('contentInput').value = data[pageKey].content;
+            }
+            originalData = {
+                title: document.getElementById('titleInput').value,
+                content: document.getElementById('contentInput').value
+            };
+        }
+
+        function saveChanges() {
+            const data = JSON.parse(localStorage.getItem('pageData')) || {};
+            data[pageKey] = {
+                title: document.getElementById('titleInput').value,
+                content: document.getElementById('contentInput').value
+            };
+            localStorage.setItem('pageData', JSON.stringify(data));
+
+            const msg = document.getElementById('successMsg');
+            msg.style.display = 'block';
+            setTimeout(() => { msg.style.display = 'none'; }, 3000);
+
+            originalData = {
+                title: document.getElementById('titleInput').value,
+                content: document.getElementById('contentInput').value
+            };
+        }
+
+        document.querySelector('.back-btn').addEventListener('click', function(e) {
+            const currentTitle = document.getElementById('titleInput').value;
+            const currentContent = document.getElementById('contentInput').value;
+            if (currentTitle !== originalData.title || currentContent !== originalData.content) {
+                if (!confirm('Você tem alterações não salvas. Deseja descartá-las?')) {
+                    e.preventDefault();
+                }
+            }
+        });
+
+        loadData();
+    </script>
+</body>
+</html>

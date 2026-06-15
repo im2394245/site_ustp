@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidade</title>
+    <link rel="stylesheet" href="texto.css">
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-btn">← Voltar</a>
+        <h1 class="page-title" id="title">Política de Privacidade</h1>
+        <div class="page-content" id="content">
+            <p>Respeitamos sua privacidade e estamos comprometidos em proteger seus dados pessoais. Esta política descreve como coletamos, usamos e protegemos suas informações.</p>
+            <p>Coletamos apenas os dados necessários para fornecer nossos serviços. Nunca vendemos ou compartilhamos suas informações com terceiros sem seu consentimento explícito.</p>
+            <p>Utilizamos medidas de segurança avançadas para proteger seus dados contra acesso não autorizado, alteração ou destruição. Você tem o direito de acessar, corrigir ou excluir seus dados a qualquer momento.</p>
+        </div>
+    </div>
+    <script>
+        const data = JSON.parse(localStorage.getItem('pageData')) || {};
+        if (data.politica) {
+            document.getElementById('title').textContent = data.politica.title;
+            document.getElementById('content').innerHTML = data.politica.content;
+        }
+    </script>
+</body>
+</html>

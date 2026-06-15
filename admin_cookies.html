@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Cookies</title>
+    <link rel="stylesheet" href="texto_1.css">
+</head>
+<body>
+    <div class="success-msg" id="successMsg">✅ Alterações salvas com sucesso!</div>
+    <div class="container">
+        <div class="header-row">
+            <a href="administrador.html" class="back-btn">← Voltar</a>
+            <button class="save-btn" onclick="saveChanges()">✓ Concluir</button>
+        </div>
+        <label class="label">Título da Página</label>
+        <input type="text" class="page-title-input" id="titleInput" value="Política de Cookies">
+        <label class="label">Conteúdo da Página (use HTML para formatação)</label>
+        <textarea class="page-content-textarea" id="contentInput"><p>Utilizamos cookies para melhorar sua experiência em nosso site. Cookies são pequenos arquivos de texto armazenados no seu dispositivo.</p>
+<p>Os cookies essenciais são necessários para o funcionamento básico do site. Cookies de análise nos ajudam a entender como os visitantes interagem com nosso site.</p>
+<p>Você pode gerenciar suas preferências de cookies a qualquer momento através das configurações do seu navegador. Ao continuar usando nosso site, você concorda com o uso de cookies.</p></textarea>
+    </div>
+    <script>
+        const pageKey = 'cookies';
+        let originalData = {};
+
+        function loadData() {
+            const data = JSON.parse(localStorage.getItem('pageData')) || {};
+            if (data[pageKey]) {
+                document.getElementById('titleInput').value = data[pageKey].title;
+                document.getElementById('contentInput').value = data[pageKey].content;
+            }
+            originalData = {
+                title: document.getElementById('titleInput').value,
+                content: document.getElementById('contentInput').value
+            };
+        }
+
+        function saveChanges() {
+            const data = JSON.parse(localStorage.getItem('pageData')) || {};
+            data[pageKey] = {
+                title: document.getElementById('titleInput').value,
+                content: document.getElementById('contentInput').value
+            };
+            localStorage.setItem('pageData', JSON.stringify(data));
+
+            const msg = document.getElementById('successMsg');
+            msg.style.display = 'block';
+            setTimeout(() => { msg.style.display = 'none'; }, 3000);
+
+            originalData = {
+                title: document.getElementById('titleInput').value,
+                content: document.getElementById('contentInput').value
+            };
+        }
+
+        document.querySelector('.back-btn').addEventListener('click', function(e) {
+            const currentTitle = document.getElementById('titleInput').value;
+            const currentContent = document.getElementById('contentInput').value;
+            if (currentTitle !== originalData.title || currentContent !== originalData.content) {
+                if (!confirm('Você tem alterações não salvas. Deseja descartá-las?')) {
+                    e.preventDefault();
+                }
+            }
+        });
+
+        loadData();
+    </script>
+</body>
+</html>

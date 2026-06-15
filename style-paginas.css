@@ -1,0 +1,93 @@
+:root {
+    --bg-dark: #0a0f24;
+    --bg-surface: #0d1636;
+    --primary: #ff9f00;
+    --text: #ffffff;
+    --text-muted: #a0aec0;
+    --success: #10b981;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.navbar {
+    background-color: #050a1e;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.342);
+}
+
+.navbar .logo {
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin-left: -120px;
+}
+
+.btn-voltar {
+    color: var(--text);
+    text-decoration: none;
+    background: transparent;
+    border: 1px solid var(--primary);
+    padding: 8px 16px;
+    border-radius: 5px;
+    transition: 0.3s;
+    margin-right: 900px;
+}
+
+.btn-voltar:hover {
+    background: var(--primary);
+    color: var(--bg-dark);
+}
+
+.hero-section {
+    padding: 60px 20px;
+    text-align: center;
+    background: linear-gradient(180deg, #050a1e 0%, var(--bg-dark) 100%);
+}
+
+.hero-section h1 {
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.card-info {
+    background-color: var(--bg-surface);
+    border-radius: 12px;
+    padding: 30px;
+    border-left: 4px solid var(--primary);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.card-info h3 {
+    margin-top: 0;
+    color: var(--primary);
+}
+
+footer {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    border-top: 1px solid #1a2342;
+}

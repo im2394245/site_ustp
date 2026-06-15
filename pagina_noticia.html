@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Visualizar Notícias</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+background:#040024;
+padding:20px;
+min-height:100vh;
+}
+
+h1{
+text-align:center;
+margin-bottom:20px;
+color:#ffa600;
+}
+
+/* GRID 5 COLUNAS */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:15px;
+max-width:1400px;
+margin:0 auto;
+}
+
+/* CARD */
+
+.item{
+background:rgb(133, 132, 143);
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 3px 10px rgba(0,0,0,.15);
+cursor:pointer;
+transition:.3s;
+
+}
+
+.item:hover{
+transform:scale(1.03);
+}
+
+.item img{
+width:100%;
+height:160px;
+object-fit:cover;
+}
+
+.titulo{
+padding:8px;
+font-weight:bold;
+color:#000000;
+font-size:14px;
+font-weight: bolder;
+}
+
+.texto{
+padding:0 8px 8px;
+color:#000000;
+font-size:13px;
+}
+
+/* MODAL */
+
+.modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.92);
+display:none;
+justify-content:center;
+align-items:flex-start;
+z-index:999;
+flex-direction:column;
+overflow-y:auto;
+padding:40px 20px;
+}
+
+.modal.ativo{
+display:flex;
+}
+
+.modal-conteudo{
+display:flex;
+flex-direction:column;
+align-items:center;
+width:100%;
+max-width:900px;
+margin:0 auto;
+position:relative;
+padding-top:60px;
+padding-bottom:40px;
+}
+
+.modal img{
+max-width:80%;
+max-height:50vh;
+border-radius:12px;
+object-fit:contain;
+}
+
+/* FECHAR */
+
+.fechar{
+position:fixed;
+top:20px;
+right:25px;
+font-size:40px;
+color:white;
+cursor:pointer;
+z-index:1000;
+}
+
+/* SETAS */
+
+.seta{
+position:fixed;
+top:50%;
+transform:translateY(-50%);
+font-size:50px;
+color:white;
+cursor:pointer;
+user-select:none;
+z-index:1000;
+}
+
+.esquerda{
+left:20px;
+}
+
+.direita{
+right:20px;
+}
+
+/* PAINEL DETALHES */
+
+.detalhes{
+color:white;
+text-align:center;
+margin-top:20px;
+width:100%;
+max-width:80%;
+}
+
+.tituloModal{
+color:#FFD700;
+font-size:22px;
+margin-bottom:10px;
+}
+
+.resumo{
+color:#60a5fa;
+margin-bottom:15px;
+}
+
+.completo{
+display:none;
+color:#949ba5;
+margin-top:15px;
+font-size:16px;
+line-height:1.6;
+text-align:left;
+padding:0 10px;
+}
+
+.saberMais{
+background:#03011b;
+color:rgb(144, 103, 255);
+border:none;
+padding:10px 20px;
+border-radius:8px;
+cursor:pointer;
+margin-top:10px;
+box-shadow: 0 0 15px 7px rgb(46, 38, 160);
+font-size:14px;
+transition: all 0.3s ease;
+}
+
+.saberMais:hover{
+box-shadow: 0 0 20px 10px rgb(46, 38, 160);
+transform: scale(1.05);
+}
+
+/* RESPONSIVO */
+
+@media(max-width:1100px){
+.grid{grid-template-columns:repeat(3,1fr);}
+}
+
+@media(max-width:700px){
+.grid{grid-template-columns:repeat(2,1fr);}
+.modal img{max-width:95%;}
+.detalhes{max-width:95%;}
+.seta{font-size:35px;}
+.fechar{font-size:30px;}
+}
+
+@media(max-width:500px){
+.grid{grid-template-columns:1fr;}
+}
+
+
+
+
+
+
+
+
+.back-btn {
+            padding: 10px 20px;
+            background: #050020;
+            color: #ff9900;
+            text-decoration: none;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: background 0.3s;
+            font-size: 30px;
+            margin-top: -400px; 
+        }
+        .back-btn:hover { box-shadow: 0 0 20px 6px rgb(124, 118, 124); }
+    
+
+
+
+
+
+</style>
+</head>
+<body>
+<a href="index.html" class="back-btn">← Voltar</a>
+<h1>Notícias</h1>
+
+<div id="grid" class="grid"></div>
+
+<!-- MODAL -->
+
+<div id="modal" class="modal" onclick="fecharFora(event)">
+
+<div class="fechar" onclick="fechar(event)">&#10005;</div>
+
+<div class="seta esquerda" onclick="anterior(event)">&#10094;</div>
+<div class="seta direita" onclick="proximo(event)">&#10095;</div>
+
+<div class="modal-conteudo" onclick="event.stopPropagation()">
+
+<img id="imgModal">
+
+<div class="detalhes">
+
+<div id="tituloModal" class="tituloModal"></div>
+
+<div id="resumoModal" class="resumo"></div>
+
+<button class="saberMais" onclick="toggleMais()">
+Saber Mais
+</button>
+
+<div id="completoModal" class="completo"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* ======================
+DADOS
+====================== */
+
+let noticias =
+JSON.parse(
+localStorage.getItem("noticias")
+) || [];
+
+let indexAtual = 0;
+
+let saberAberto = false;
+
+const grid =
+document.getElementById("grid");
+
+/* ======================
+CRIAR GRID
+====================== */
+
+noticias.forEach((n,i)=>{
+
+const div =
+document.createElement("div");
+
+div.className="item";
+
+div.innerHTML=`
+<img src="${n.imagem}">
+<div class="titulo">${n.titulo || "Sem título"}</div>
+<div class="texto">${n.resumo || "Sem texto"}</div>
+`;
+
+div.onclick=()=>abrir(i);
+
+grid.appendChild(div);
+
+});
+
+/* ======================
+ABRIR MODAL
+====================== */
+
+function abrir(i){
+
+indexAtual=i;
+
+saberAberto=false;
+
+mostrar();
+
+document.getElementById("modal")
+.classList.add("ativo");
+
+document.body.style.overflow = "hidden";
+
+}
+
+/* ======================
+MOSTRAR
+====================== */
+
+function mostrar(){
+
+let n = noticias[indexAtual];
+
+document.getElementById("imgModal").src=n.imagem;
+
+document.getElementById("tituloModal").innerText=n.titulo;
+
+document.getElementById("resumoModal").innerText=n.resumo;
+
+document.getElementById("completoModal").innerText=n.completo;
+
+document.getElementById("completoModal").style.display=
+saberAberto ? "block":"none";
+
+// Resetar scroll do modal para o topo
+const modal = document.getElementById("modal");
+modal.scrollTop = 0;
+
+}
+
+/* ======================
+TOGGLE SABER MAIS
+====================== */
+
+function toggleMais(){
+saberAberto=!saberAberto;
+mostrar();
+}
+
+/* ======================
+FECHAR
+====================== */
+
+function fechar(e){
+if(e) e.stopPropagation();
+document.getElementById("modal")
+.classList.remove("ativo");
+document.body.style.overflow = "";
+saberAberto = false;
+}
+
+/* ======================
+FECHAR AO CLICAR FORA
+====================== */
+
+function fecharFora(e){
+// Fecha apenas se clicar diretamente no fundo escuro (modal)
+// e não em elementos filhos como imagem, texto, botões, setas, etc.
+if(e.target === document.getElementById("modal")){
+fechar();
+}
+}
+
+/* ======================
+PRÓXIMO
+====================== */
+
+function proximo(e){
+
+if(e) e.stopPropagation();
+
+indexAtual++;
+
+if(indexAtual>=noticias.length)
+indexAtual=0;
+
+saberAberto=false;
+
+mostrar();
+
+}
+
+/* ======================
+ANTERIOR
+====================== */
+
+function anterior(e){
+
+if(e) e.stopPropagation();
+
+indexAtual--;
+
+if(indexAtual<0)
+indexAtual=noticias.length-1;
+
+saberAberto=false;
+
+mostrar();
+
+}
+
+/* ======================
+FECHAR COM TECLA ESC
+====================== */
+
+document.addEventListener("keydown", function(e){
+if(e.key === "Escape"){
+fechar();
+}
+});
+
+</script>
+
+</body>
+</html>
